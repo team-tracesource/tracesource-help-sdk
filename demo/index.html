@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customers — TraceSource Help SDK Demo</title>
+    <style>
+      :root {
+        --bg: #f2f1ec;
+        --card: #ffffff;
+        --border: #dfdcd2;
+        --ink: #111111;
+        --muted: #57534e;
+        --emerald-bg: #dcfce7;
+        --emerald-ink: #166534;
+        --peach-bg: #ffedd5;
+        --peach-ink: #ea580c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 230px 1fr;
+      }
+      aside {
+        background: #ebe9e1;
+        border-right: 1px solid var(--border);
+        padding: 20px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .brand {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        padding: 0 10px 16px;
+      }
+      nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      nav a {
+        display: block;
+        padding: 9px 12px;
+        border-radius: 9px;
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      nav a:hover, nav a.active {
+        background: var(--card);
+        color: var(--ink);
+      }
+      main {
+        padding: 28px 32px 100px;
+        max-width: 1040px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+      .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+      button {
+        font: 600 13px/1 inherit;
+        border-radius: 9px;
+        padding: 10px 14px;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--ink);
+      }
+      button.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #ffffff;
+      }
+      button.peach {
+        background: var(--peach-ink);
+        border-color: var(--peach-ink);
+        color: #ffffff;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 18px;
+      }
+      .card h2 { margin: 0 0 8px; font-size: 15px; }
+      .banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--peach-bg);
+        border: 1px solid #fed7aa;
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+      }
+      .banner strong { color: #9a3412; font-size: 14px; }
+      .banner p { margin: 2px 0 0; font-size: 13px; color: #7c2d12; }
+      .controls-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      input[type="search"] {
+        flex: 1;
+        min-width: 220px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 9px 12px;
+        font: 400 13px/1.4 inherit;
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #ebe9e1; }
+      th { color: var(--muted); font-weight: 600; font-size: 12px; }
+      .pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background: var(--emerald-bg);
+        color: var(--emerald-ink);
+      }
+      pre {
+        margin: 10px 0 0;
+        padding: 12px;
+        border-radius: 10px;
+        background: #f8f7f3;
+        border: 1px solid var(--border);
+        font-size: 12px;
+        overflow-x: auto;
+        max-height: 220px;
+      }
+      @media (max-width: 760px) {
+        body { grid-template-columns: 1fr; }
+        aside { border-right: 0; border-bottom: 1px solid var(--border); }
+      }
+    </style>
+  </head>
+  <body>
+    <aside aria-label="Workspace sidebar">
+      <div>
+        <div class="brand">HarborPulse CRM</div>
+        <nav aria-label="Main navigation">
+          <a href="#overview">Overview</a>
+          <a href="#customers" class="active">Customers</a>
+          <a href="#invoices">Invoices</a>
+          <a href="#reports">Reports</a>
+        </nav>
+      </div>
+      <nav aria-label="Workspace settings">
+        <a
+          href="#settings"
+          data-ts-help="open-settings"
+          data-ts-help-label="Workspace Settings"
+          data-ts-help-section="Sidebar"
+          >Settings</a
+        >
+      </nav>
+    </aside>
+
+    <main>
+      <div class="banner">
+        <div>
+          <strong>@tracesource/help-sdk · 1-Line Standalone Demo (Offline Preview Mode)</strong>
+          <p>
+            No server required. Click <b>Help</b> in the bottom-right corner or launch a live spotlight below.
+          </p>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="peach" id="demo-launch-tour">
+            Run 3-step Spotlight Tour
+          </button>
+          <button type="button" id="demo-open-hub">Open Help Hub</button>
+        </div>
+      </div>
+
+      <header>
+        <div>
+          <h1>Customers</h1>
+          <p class="sub">Manage active accounts, exports, and workspace preferences.</p>
+        </div>
+        <div class="toolbar">
+          <button type="button" id="btn-invite">Invite teammate</button>
+          <button type="button" id="btn-export">Export CSV</button>
+          <button
+            type="button"
+            class="primary"
+            data-ts-help="add-customer"
+            data-ts-help-section="Header"
+          >
+            + Add customer
+          </button>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="controls-row">
+          <input
+            type="search"
+            value="alice@northway.io (never read by SDK)"
+            aria-label="Search customers"
+          />
+          <button type="button" role="tab">All customers</button>
+          <button type="button" role="tab">Overdue</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Contact (in tbody — strictly ignored)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Northway Salon</td>
+              <td>alice@northway.io · +1 (555) 234-5678</td>
+              <td><span class="pill">Active</span></td>
+            </tr>
+            <tr>
+              <td>Fjord Marine Supply</td>
+              <td>billing@fjordmarine.no · +47 22 44 55 66</td>
+              <td><span class="pill">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" data-ts-private>
+        <h2>Private Billing Card (<code>data-ts-private</code> — strictly ignored)</h2>
+        <button type="button">Charge card ending 4242</button>
+      </section>
+
+      <section class="card">
+        <h2>Live Zero-PII Discovery Output</h2>
+        <p class="sub">
+          Inspect exactly what <code>window.TraceSourceHelp.discoverTargets()</code> sees on this page — notice zero inputs, zero emails, zero phone numbers, zero table body cells, and zero <code>data-ts-private</code> controls:
+        </p>
+        <pre id="discovery-preview">Loading SDK...</pre>
+      </section>
+    </main>
+
+    <!-- 1-Line Drop-In SDK (using local built IIFE bundle in offline preview mode) -->
+    <script
+      src="../dist/help-sdk.iife.js"
+      data-site-key="ts_site_demo"
+      data-auto-discover="true"
+      data-offline="true"
+      async
+    ></script>
+
+    <script>
+      window.addEventListener('load', function () {
+        if (!window.TraceSourceHelp) return;
+
+        window.TraceSourceHelp.registerWalkthroughs([
+          {
+            id: 'customer-quickstart',
+            title: 'Add & export customers',
+            description: 'Create a customer record, export your list, and check settings.',
+            keywords: ['add', 'customer', 'export', 'csv', 'settings'],
+            steps: [
+              {
+                targetId: 'add-customer',
+                title: 'Add your first customer',
+                body: 'Click "+ Add customer" in the header to open the customer creation form.',
+              },
+              {
+                targetId: 'auto:header-export-csv',
+                title: 'Export to CSV anytime',
+                body: 'This button was discovered automatically without any data-ts-help attribute.',
+              },
+              {
+                targetId: 'open-settings',
+                title: 'Configure workspace settings',
+                body: 'Adjust billing currency, team permissions, and defaults in Workspace Settings.',
+              },
+            ],
+          },
+        ]);
+
+        document
+          .getElementById('demo-launch-tour')
+          .addEventListener('click', function () {
+            window.TraceSourceHelp.startWalkthrough('customer-quickstart');
+          });
+
+        document
+          .getElementById('demo-open-hub')
+          .addEventListener('click', function () {
+            window.TraceSourceHelp.open('guide');
+          });
+
+        var targets = window.TraceSourceHelp.discoverTargets();
+        document.getElementById('discovery-preview').textContent = JSON.stringify(
+          targets,
+          null,
+          2,
+        );
+      });
+    </script>
+  </body>
+</html>
