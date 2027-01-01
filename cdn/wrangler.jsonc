@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tracesource-cdn",
+  "account_id": "14b9ca3e195bda991f09703ffc7cd790",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["**/*.iife.js", "**/*.html"],
+      "fallthrough": true
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "cdn.tracesource.co",
+      "custom_domain": true
+    }
+  ]
+}
